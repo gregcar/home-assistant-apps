@@ -1,0 +1,31 @@
+version: "0.1.5"
+name: Blocky + Unbound
+image: ghcr.io/gregcar/opsplatform-blocky-unbound
+slug: blocky_unbound
+description: GitHub-synced DNS filtering and DNSSEC-validating recursive resolution
+url: https://github.com/gregcar/home-assistant-apps
+arch:
+  - aarch64
+  - amd64
+startup: services
+boot: auto
+init: false
+stage: experimental
+watchdog: tcp://[HOST]:[PORT:53]
+ports:
+  53/tcp: 53
+  53/udp: 53
+  4000/tcp: null
+  9167/tcp: null
+ports_description:
+  53/tcp: DNS over TCP
+  53/udp: DNS over UDP
+  4000/tcp: Blocky HTTP API and Prometheus metrics (trusted networks only)
+  9167/tcp: Unbound Prometheus metrics
+options:
+  github_token: ""
+schema:
+  config_url: url
+  unbound_config_url: url
+  loki_endpoint: url
+  github_token: password
