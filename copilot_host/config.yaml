@@ -1,4 +1,4 @@
-version: "0.1.4"
+version: "0.1.5"
 name: Copilot Environment Host
 image: ghcr.io/gregcar/opsplatform-copilot-host
 slug: copilot_host
